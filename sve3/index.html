@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+
+<meta charset="utf-8">
+<title>Mina resultat – Svenska 3</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1c2b33; --muted:#5a6b74; --line:#e2ddd3; --soft:#f1efe9; --track:#e7e4dc;
+  --accent:#2f6f8a; --accent-ink:#ffffff;
+  --o:#1d7a4c; --o-bg:#d8f0e1; --o-dot:#3a9a66; --x:#ffffff; --x-bg:#d9534f;
+  --p:#8a5d00; --p-bg:#fbe7b0; --p-dot:#e0a526; --n-bg:#e6e4de;
+  --e:#8fb3c0; --c:#5b97ab; --a:#2f6f8a; --badge-ink:#ffffff;
+  --note:#fff8e3; --note-line:#ead9a6; --exp-bg:#e6f1f5; --exp-line:#bcd8e2;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-code:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a1d; --card:#1c2428; --ink:#e6ecef; --muted:#9aaab2; --line:#2e3a40; --soft:#222c31; --track:#2b363c;
+  --accent:#7fbfd6; --accent-ink:#0f1a1f;
+  --o:#7fd3a3; --o-bg:#1f3d2d; --o-dot:#4fae7d; --x:#ffffff; --x-bg:#b8423e;
+  --p:#f0c66c; --p-bg:#45391a; --p-dot:#d49a1f; --n-bg:#2b363c;
+  --e:#4f7c8c; --c:#3f7f95; --a:#2a6a82; --badge-ink:#ffffff;
+  --note:#2c2a1f; --note-line:#4d4630; --exp-bg:#1d3540; --exp-line:#2f5566; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a1d; --card:#1c2428; --ink:#e6ecef; --muted:#9aaab2; --line:#2e3a40; --soft:#222c31; --track:#2b363c;
+  --accent:#7fbfd6; --accent-ink:#0f1a1f;
+  --o:#7fd3a3; --o-bg:#1f3d2d; --o-dot:#4fae7d; --x:#ffffff; --x-bg:#b8423e;
+  --p:#f0c66c; --p-bg:#45391a; --p-dot:#d49a1f; --n-bg:#2b363c;
+  --e:#4f7c8c; --c:#3f7f95; --a:#2a6a82; --badge-ink:#ffffff;
+  --note:#2c2a1f; --note-line:#4d4630; --exp-bg:#1d3540; --exp-line:#2f5566; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body)}
+.wrap{max-width:840px;margin:0 auto;padding-inline:16px;padding-block:20px 64px;display:flex;flex-direction:column;gap:22px}
+.demo{background:var(--note);border:1px solid var(--note-line);border-radius:10px;padding:10px 14px;font-size:14px}
+.teach{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.teach select{font:inherit;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.teach a{color:var(--accent);font-weight:700}
+header h1{font-size:26px;margin:0;text-wrap:balance}
+header p{margin:2px 0 0;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:9px 16px;border-radius:9px}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2.sec{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+p.lead{margin:0 0 10px;font-size:14.5px;color:var(--muted);max-width:62ch}
+p.lead b{color:var(--ink)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;color:var(--muted)}
+
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.area-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.area-card h3{margin:0;font-size:16px}
+.lvrow{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;font-size:13.5px}
+.lvrow .num{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.lvrow .num b{color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar i.g{background:var(--o-dot)} .bar i.y{background:var(--p-dot)}
+
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.rule h3{margin:0;font-size:17px}
+.rule p{margin:0;max-width:64ch}
+.rule ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rule li{display:flex;gap:12px;align-items:center}
+.rule li .val{flex-shrink:0;width:112px;height:28px}
+.rule .now{font-weight:700}
+
+.todo{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.todo .item{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:flex-start}
+.todo .item:first-child{border-top:0}
+.todo .mark{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px}
+.todo .open .mark{background:var(--p-bg);color:var(--p)}
+.todo .done .mark{background:var(--o-bg);color:var(--o)}
+.todo .t{flex:1;min-width:0}
+.todo .t b{display:block}
+.todo .t small{color:var(--muted);font-size:13px}
+.todo .done .t b{font-weight:400;color:var(--muted)}
+.todo summary{cursor:pointer;padding:10px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);list-style:none}
+.todo summary::-webkit-details-marker{display:none}
+.todo summary::before{content:"▸ "}
+.todo details[open] summary::before{content:"▾ "}
+
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick label{font-size:14px;color:var(--muted)}
+.pick select{font:inherit;font-size:15px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--muted);align-items:center}
+.legend > span{display:flex;align-items:center;gap:6px}
+.tidinfo{font-size:14px;color:var(--muted)}
+.area{margin:10px 0 6px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.lvl{border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.lvh{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:700}
+.badge{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font:700 12px var(--f-code);color:var(--badge-ink)}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 12px 0}
+.row{border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.c{display:flex;align-items:center;gap:10px;padding:7px 12px}
+.row.sub .c{padding-left:26px}
+.row.sumr{background:var(--soft)}
+.t{flex:1;min-width:0}
+.code{font:700 13px var(--f-code);color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;padding:1px 6px;cursor:pointer;margin-right:6px;vertical-align:1px}
+.code[aria-expanded="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.code:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.label{font-weight:700}
+.trail{display:flex;gap:3px;flex-shrink:0}
+.trail i,.hist i,.sq{width:11px;height:11px;border-radius:3px;display:block;background:var(--n-bg)}
+.trail i.O,.hist i.O,.sq.O{background:var(--o-dot)}
+.trail i.X,.hist i.X,.sq.X{background:var(--x-bg)}
+.trail i.P,.hist i.P{background:var(--p-dot)}
+.trail i.old{opacity:.35}
+.val{min-width:40px;height:30px;padding:0 6px;border-radius:7px;display:grid;place-items:center;font:700 14px var(--f-code);flex-shrink:0}
+.val.O{background:var(--o-bg);color:var(--o)}
+.val.X{background:var(--x-bg);color:var(--x)}
+.val.P{background:var(--p-bg);color:var(--p)}
+.val.wide{min-width:auto;padding:0 9px;font-family:var(--f-body);font-size:13px}
+.exp{position:relative;margin:2px 12px 12px;padding:12px 16px;border-radius:10px;background:var(--exp-bg);border:1px solid var(--exp-line);display:flex;flex-direction:column;gap:8px}
+.exp::before{content:"";position:absolute;top:-7px;left:22px;width:12px;height:12px;background:var(--exp-bg);border-left:1px solid var(--exp-line);border-top:1px solid var(--exp-line);transform:rotate(45deg)}
+.row.sub .exp{margin-left:26px}
+.exp .say{font-size:18px;line-height:1.45;margin:0;text-wrap:pretty}
+.exp .why{font-size:14.5px;margin:0}
+.exp .meta{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}
+.hist{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px}
+.hist span{display:flex;align-items:center;gap:5px}
+.hist span.old{opacity:.5}
+details.anat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+details.anat summary{cursor:pointer;font-weight:700}
+details.anat p{margin:8px 0 0;color:var(--muted)}
+@media (max-width:480px){.trail i{width:9px;height:9px}.trail{gap:2px}}
+.lk{flex-shrink:0;font-size:13px;font-weight:700;color:var(--accent);background:var(--exp-bg);border:1px solid var(--exp-line);border-radius:999px;padding:3px 10px;text-decoration:none;white-space:nowrap}
+.lk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ak{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.ak b{display:block;margin-bottom:2px}
+.ak a{display:inline-block;margin:2px 16px 2px 0;font-weight:700;color:var(--accent)}
+@media (max-width:560px){.c:has(.lk){flex-wrap:wrap}.c:has(.lk) .t{flex-basis:100%}}
+@media (prefers-reduced-motion:no-preference){.exp{animation:in .15s ease-out}@keyframes in{from{opacity:.4;transform:translateY(-2px)}to{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const D = {"kurs": "Svenska 3", "omraden": [{"id": 1, "namn": "SKRIVA", "lang": "Skriva – texter av vetenskaplig karaktär (PM, referat)"}, {"id": 2, "namn": "TALA", "lang": "Tala – muntlig framställning"}, {"id": 3, "namn": "ARGUMENTATION", "lang": "Argumentation och retorisk analys"}, {"id": 4, "namn": "LITTERATUR", "lang": "Litterär analys"}, {"id": 5, "namn": "SPRÅKHISTORIA", "lang": "Svenska språkets släktskap och historia"}], "talaId": 2, "kriterier": [{"code": "E1.1.1", "area": 1, "level": "E", "label": "Syfte och frågeställning", "desc": "Inledningen visar tydligt vad PM:et ska undersöka (syfte och/eller frågeställning).", "parent": "E1.1", "group": null, "sub": null, "type": "in"}, {"code": "E1.1.2", "area": 1, "level": "E", "label": "Disposition", "desc": "Texten hänger ihop och har en tydligt urskiljbar disposition: inledning, avhandling och avslutning, med rubriker och stycken.", "parent": "E1.1", "group": null, "sub": null, "type": "in"}, {"code": "E1.1.3", "area": 1, "level": "E", "label": "Anpassning", "desc": "Innehåll och stil är till viss del anpassade till syftet, läsaren och ett vetenskapligt sammanhang.", "parent": "E1.1", "group": null, "sub": null, "type": "in"}, {"code": "E1.1", "area": 1, "level": "E", "label": "Disposition och anpassning (summerande)", "desc": "Mina texter av vetenskaplig karaktär är sammanhängande, har tydligt urskiljbar disposition och är till viss del anpassade till syfte, mottagare och kommunikationssituation.", "parent": null, "group": null, "sub": ["E1.1.1", "E1.1.2", "E1.1.3"], "type": "sum"}, {"code": "E1.2.1", "area": 1, "level": "E", "label": "Stavning och ordformer", "desc": "Jag stavar rätt, skriver ihop sammansatta ord och böjer orden rätt.", "parent": "E1.2", "group": null, "sub": null, "type": "in"}, {"code": "E1.2.2", "area": 1, "level": "E", "label": "Meningsbyggnad och skiljetecken", "desc": "Mina meningar är kompletta och jag använder punkt, komma och andra skiljetecken rätt.", "parent": "E1.2", "group": null, "sub": null, "type": "in"}, {"code": "E1.2.3", "area": 1, "level": "E", "label": "Saklig stil", "desc": "Jag skriver sakligt och neutralt, utan talspråk och utan värdeladdade ord.", "parent": "E1.2", "group": null, "sub": null, "type": "in"}, {"code": "E1.2.4", "area": 1, "level": "E", "label": "Varierat språk", "desc": "Språket är varierat och innehåller goda formuleringar.", "parent": "E1.2", "group": null, "sub": null, "type": "in"}, {"code": "E1.2", "area": 1, "level": "E", "label": "Språket (summerande)", "desc": "Jag följer i huvudsak skriftspråkets normer för språkriktighet, och språket är varierat och innehåller goda formuleringar.", "parent": null, "group": null, "sub": ["E1.2.1", "E1.2.2", "E1.2.3", "E1.2.4"], "type": "sum"}, {"code": "E1.3.1", "area": 1, "level": "E", "label": "Sammanställa källor", "desc": "Jag samlar, sovrar och sammanställer information från flera källor.", "parent": "E1.3", "group": null, "sub": null, "type": "in"}, {"code": "E1.3.2", "area": 1, "level": "E", "label": "Referatteknik", "desc": "Jag återger källorna med egna ord och visar vem som säger vad, till exempel med \"enligt\" eller \"menar\".", "parent": "E1.3", "group": null, "sub": null, "type": "in"}, {"code": "E1.3.3", "area": 1, "level": "E", "label": "Citatteknik", "desc": "Mina citat är exakt återgivna, står inom citattecken och har en källhänvisning.", "parent": "E1.3", "group": null, "sub": null, "type": "in"}, {"code": "E1.3.4", "area": 1, "level": "E", "label": "Källhänvisningar", "desc": "Jag hänvisar till källan i texten och har en källförteckning med författare, titel, utgivare och år.", "parent": "E1.3", "group": null, "sub": null, "type": "in"}, {"code": "E1.3.5", "area": 1, "level": "E", "label": "Källkritik", "desc": "Jag värderar och granskar källorna kritiskt.", "parent": "E1.3", "group": null, "sub": null, "type": "in"}, {"code": "E1.3.6", "area": 1, "level": "E", "label": "Slutsatser", "desc": "Jag behandlar källorna på ett rimligt sätt och drar relevanta slutsatser utifrån dem.", "parent": "E1.3", "group": null, "sub": null, "type": "in"}, {"code": "E1.3", "area": 1, "level": "E", "label": "Källor (summerande)", "desc": "Jag samlar, sovrar och sammanställer information från olika källor, granskar dem kritiskt, tillämpar regler för citat- och referatteknik och drar relevanta slutsatser.", "parent": null, "group": null, "sub": ["E1.3.1", "E1.3.2", "E1.3.3", "E1.3.4", "E1.3.5", "E1.3.6"], "type": "sum"}, {"code": "C1.1.1", "area": 1, "level": "C", "label": "Väldisponerad text", "desc": "Texten är väldisponerad: delarna är väl avvägda och leder fram till slutsatserna.", "parent": null, "group": null, "sub": null, "type": "in"}, {"code": "C1.1.2", "area": 1, "level": "C", "label": "Anpassad text", "desc": "Innehåll och stil är anpassade till syftet, läsaren och ett vetenskapligt sammanhang.", "parent": null, "group": null, "sub": null, "type": "in"}, {"code": "C1.2.1", "area": 1, "level": "C", "label": "Klart språk", "desc": "Språket är klart: läsaren förstår direkt vad jag menar, också i längre resonemang.", "parent": null, "group": null, "sub": null, "type": "in"}, {"code": "A1.1.1", "area": 1, "level": "A", "label": "Väl anpassad text", "desc": "Innehåll och stil är väl anpassade till syftet, läsaren och ett vetenskapligt sammanhang.", "parent": null, "group": null, "sub": null, "type": "in"}, {"code": "A1.2.1", "area": 1, "level": "A", "label": "Träffsäkert språk", "desc": "Jag väljer ord och uttryck som är exakta och passar ämnet.", "parent": null, "group": null, "sub": null, "type": "in"}, {"code": "A1.2.2", "area": 1, "level": "A", "label": "Överlag välformulerat", "desc": "Språket är överlag välformulerat och stilen är jämn genom hela texten.", "parent": null, "group": null, "sub": null, "type": "in"}, {"code": "A1.3.1", "area": 1, "level": "A", "label": "Säker sammanställning", "desc": "Jag samlar, sovrar och sammanställer information från källorna med säkerhet.", "parent": null, "group": null, "sub": null, "type": "in"}, {"code": "A1.3.2", "area": 1, "level": "A", "label": "Skicklig källbehandling", "desc": "Jag behandlar källorna skickligt: jämför dem, visar likheter och skillnader och drar välgrundade slutsatser.", "parent": null, "group": null, "sub": null, "type": "in"}], "elev": {"namn": "Elev Elevsson", "epost": "elev.elevsson@exempel.se"}, "inloggad": "elev.elevsson@exempel.se", "arLarare": false, "elever": [], "url": "index.html", "uppgifter": [{"namn": "Referat", "maltid": "", "tid": "", "res": {"E1.3.2": "O", "E1.3.3": "O", "E1.3.4": "O", "E1.3": "O"}, "ak": true, "akText": true, "fel": false, "akKoder": ["E1.3.2", "E1.3.3", "E1.3.4"], "sida": "referat.html"}, {"namn": "PM1", "maltid": "", "tid": "", "res": {"E1.1.1": "O", "E1.1.2": "O", "E1.1.3": "O", "E1.3.1": "O", "E1.3.2": "X", "E1.3.3": "O", "E1.3.4": "O", "E1.3.6": "O", "C1.1.1": "O", "C1.1.2": "X", "A1.1.1": "X", "A1.3.1": "X", "A1.3.2": "X", "E1.2.1": "X", "E1.2.2": "X", "E1.2.3": "O", "E1.2.4": "X", "C1.2.1": "O", "A1.2.1": "X", "A1.2.2": "X", "E1.1": "O", "E1.2": "X", "E1.3": "X"}, "ak": true, "akText": true, "fel": true, "akKoder": ["E1.3.2", "E1.3.3", "A1.2.1", "A1.2.2", "E1.2.1", "E1.2.2", "E1.2.4"], "sida": "pm1.html"}], "demo": "\u003cb>Exempel.\u003c/b> Elev Elevsson är en påhittad elev. Så här ser din egen resultatsida ut när du loggar in med ditt skolkonto. Texterna Elevsson har använt (påhittade) finns \u003ca href=\"artiklar.html\">här\u003c/a>."};
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K = D.kriterier, KM = {}; K.forEach(k => KM[k.code] = k);
+const OMR = D.omraden;
+const KORT = {1:'Skriva', 2:'Tala', 3:'Argumentation och retorik', 4:'Litteratur', 5:'Språkhistoria'};
+const VISA_ATERKOPPLING = true;
+const LV = {E:'var(--e)', C:'var(--c)', A:'var(--a)'};
+const label = k => k.label.replace(' (summerande)', '');
+const UPP = D.uppgifter || [];
+const FEEDBACK = D.feedback || [];
+let vy = 'alla';
+const open = new Set();
+
+const SENASTE = 3;
+function historik(code){ return UPP.map(u => ({ namn:u.namn, v:u.res[code] })).filter(h => h.v === 'O' || h.v === 'X'); }
+function lage(code){
+  const h = historik(code).map(x => x.v);
+  if (!h.length) return UPP.some(u => u.res[code] === '…') ? 'P' : null;
+  if (h.indexOf('O') < 0) return 'X';
+  const s = h.slice(-SENASTE), o = s.filter(v => v === 'O').length;
+  return (s[s.length - 1] === 'O' && 3 * o >= 2 * s.length) ? 'O' : 'P';
+}
+const ORD = { O:'Nått', P:'På väg', X:'Inte nått än' };
+function cell(code){ return vy === 'alla' ? lage(code) : (UPP[vy].res[code] || null); }
+function akBas(u){ return u.sida; }
+const ank = c => /^[ECA]1\.2/.test(c) ? '#sprakfel' : '#text';
+function lk(code){
+  if (vy === 'alla') return '';
+  const u = UPP[vy];
+  if (!u || !u.akText) return '';
+  const kd = u.akKoder || [];
+  let href = '';
+  if (kd.indexOf(code) >= 0) href = akBas(u) + ank(code);
+  else if ((KM[code] && KM[code].sub || []).some(c => kd.indexOf(c) >= 0)) href = akBas(u) + ank(code);
+  return href ? '<a class="lk" href="' + esc(href) + '">Se i min text →</a>' : '';
+}
+const valHtml = (v, txt) => '<div class="val ' + (v === '…' ? 'P' : v) + (txt ? ' wide' : '') + '">' + (txt || v) + '</div>';
+
+function topp(){
+  let h = '';
+  if (D.demo) h += '<div class="demo">' + D.demo + '</div>';
+  if (D.arLarare){
+    h += '<div class="teach"><label for="elevval">Förhandsgranska elev:</label><select id="elevval">' +
+      D.elever.map(e => '<option value="' + esc(e.epost) + '"' + (D.elev && e.epost === D.elev.epost ? ' selected' : '') + '>' + esc(e.namn) + '</option>').join('') +
+      '</select>' + (D.url ? '<a href="' + esc(D.url) + '?view=larare">Klassöversikt</a>' : '') + '</div>';
+  }
+  h += '<header><h1>Mina resultat</h1><p>' + esc(D.kurs) + (D.elev ? ' · ' + esc(D.elev.namn) : '') + '</p>' +
+    (VISA_ATERKOPPLING && D.url && D.elev ? '<p style="margin-top:12px"><a class="btn" href="' + esc(UPP.length ? UPP[UPP.length - 1].sida : '') + '" target="_top">Min återkoppling →</a></p>' : '') +
+    '</header>';
+  return h;
+}
+
+function sammanfattning(){
+  let h = '', ex = null;
+  OMR.forEach(o => {
+    let rows = '';
+    ['E','C','A'].forEach(L => {
+      const leaf = K.filter(k => k.area === o.id && k.level === L && k.type !== 'sum' && lage(k.code));
+      if (!leaf.length) return;
+      const g = leaf.filter(k => lage(k.code) === 'O').length, y = leaf.filter(k => lage(k.code) === 'P').length;
+      if (!ex) ex = { g, n: leaf.length, L };
+      rows += '<div class="lvrow"><span class="badge" style="background:' + LV[L] + '">' + L + '</span>' +
+        '<div class="bar" role="img" aria-label="' + g + ' nådda och ' + y + ' på väg av ' + leaf.length + '"><i class="g" style="width:' + (100 * g / leaf.length) + '%"></i><i class="y" style="width:' + (100 * y / leaf.length) + '%"></i></div>' +
+        '<span class="num"><b>' + g + '</b> av ' + leaf.length + '</span></div>';
+    });
+    if (rows) h += '<div class="area-card"><h3>' + esc(KORT[o.id] || o.namn) + '</h3>' + rows + '</div>';
+  });
+  return '<section><h2 class="sec">Så här långt har du kommit</h2>' +
+    '<p class="lead">Siffrorna räknar <b>kriterier</b>, inte uppgifter.' + (ex ? ' <b>' + ex.g + ' av ' + ex.n + '</b> betyder att du har nått ' + ex.g + ' av de ' + ex.n + ' kriterier på ' + ex.L + '-nivå som du har bedömts på hittills.' : '') + ' Grönt i stapeln är nått, gult är på väg.</p>' +
+    '<div class="sum">' + h + '</div></section>';
+}
+
+function regeln(){
+  return '<section class="rule" aria-label="När har du nått ett kriterium?"><h3>När har du nått ett kriterium?</h3>' +
+    '<p>Det räcker inte att lyckas en gång – du ska visa att du kan det. Därför tittar vi på de <b>tre senaste</b> gångerna kriteriet har bedömts.</p>' +
+    '<ul><li>' + valHtml('O', 'Nått') + '<span>Du fick O senast, och på minst två av de tre senaste gångerna.</span></li>' +
+    '<li>' + valHtml('P', 'På väg') + '<span>Du har klarat det, men inte säkert än. Fortsätt så!</span></li>' +
+    '<li>' + valHtml('X', 'Inte nått än') + '<span>Du har inte visat det än. Titta på din feedback.</span></li></ul>' +
+    '<p class="now">Det är det du kan nu som räknas, inte hur det gick i början.</p></section>';
+}
+
+function attTankaPa(){
+  if (!FEEDBACK.length) return '';
+  const oppna = FEEDBACK.filter(f => !f.klar), klara = FEEDBACK.filter(f => f.klar);
+  const item = f => '<div class="item ' + (f.klar ? 'done' : 'open') + '"><span class="mark">' + (f.klar ? '✓' : '!') + '</span><div class="t">' +
+    '<b>' + esc(f.text) + '</b><small>' + esc((f.kod ? f.kod + ' · ' : '') + 'fick du i ' + f.fran + (f.klar ? ' · du klarade det i ' + f.klar : (f.ej ? ' · inte klart i ' + f.ej + ' än' : ''))) + '</small></div></div>';
+  return '<section><h2 class="sec">Att tänka på till nästa prov</h2><div class="todo">' +
+    (oppna.length ? oppna.map(item).join('') : '<div class="item done"><span class="mark">✓</span><div class="t"><b>Inget just nu – bra jobbat!</b></div></div>') +
+    (klara.length ? '<details><summary>Det här har du redan förbättrat (' + klara.length + ')</summary>' + klara.map(item).join('') + '</details>' : '') +
+    '</div></section>';
+}
+
+function rowHtml(k, cls){
+  const v = cell(k.code);
+  if (!v) return '';
+  const isOpen = open.has(k.code);
+  const all = UPP.map(u => ({ namn:u.namn, v:u.res[k.code] })).filter(x => x.v);
+  const bedomda = all.filter(x => x.v !== '…');
+  const gammal = i => bedomda.length - SENASTE > 0 && bedomda.indexOf(all[i]) > -1 && bedomda.indexOf(all[i]) < bedomda.length - SENASTE;
+  const trail = vy === 'alla'
+    ? '<div class="trail" aria-label="Resultat över tid">' + all.map((x, i) => '<i class="' + (x.v === '…' ? 'P' : x.v) + (gammal(i) ? ' old' : '') + '" title="' + esc(x.namn + ': ' + x.v) + '"></i>').join('') + '</div>' : '';
+  let exp = '';
+  if (isOpen){
+    const omr = OMR.find(o => o.id === k.area);
+    let why = '';
+    if (vy === 'alla'){
+      const s = bedomda.slice(-SENASTE), o = s.filter(x => x.v === 'O').length;
+      why = '<p class="why"><b>' + ORD[v] + '.</b> ' + (v === 'X' ? 'Du har inte fått O än.' :
+        'De ' + (s.length === 1 ? 'senaste gången' : s.length + ' senaste gångerna') + ': O ' + o + ' av ' + s.length + (s.length && s[s.length - 1].v === 'O' ? ', O senast.' : ', inte O senast.')) + '</p>';
+    }
+    exp = '<div class="exp" id="exp-' + k.code + '"><p class="say">' + esc(k.desc) + '</p>' + why +
+      (all.length ? '<div class="hist">' + all.map((x, i) => '<span' + (gammal(i) ? ' class="old"' : '') + '><i class="' + (x.v === '…' ? 'P' : x.v) + '"></i>' + esc(x.namn) + '</span>').join('') + '</div>' : '') +
+      '<div class="meta"><span>' + esc(omr.lang) + ' · ' + k.level + '-nivå</span>' +
+      (k.sub ? '<span>Uppnått i en uppgift när alla delar är uppnådda i den uppgiften.</span>' : '') +
+      (k.parent ? '<span>Del av ' + esc(k.parent + ' ' + label(KM[k.parent])) + '.</span>' : '') + '</div></div>';
+  }
+  return '<div class="row ' + cls + '"><div class="c"><div class="t">' +
+    '<button class="code" type="button" data-code="' + k.code + '" aria-expanded="' + isOpen + '">' + k.code + '</button>' +
+    '<span class="label">' + esc(label(k)) + '</span></div>' + trail + lk(k.code) +
+    (vy === 'alla' ? valHtml(v, ORD[v]) : valHtml(v)) + '</div>' + exp + '</div>';
+}
+
+function lista(){
+  let h = '';
+  OMR.forEach(o => {
+    let block = '';
+    ['E','C','A'].forEach(L => {
+      let inner = '';
+      K.filter(k => k.area === o.id && k.level === L && !k.parent).forEach(k => {
+        let subs = '', lastG = null;
+        (k.sub || []).forEach(c => {
+          const sk = KM[c], r = rowHtml(sk, 'sub');
+          if (!r) return;
+          if (sk.group && sk.group !== lastG){ subs += '<div class="grp">' + esc(sk.group) + '</div>'; lastG = sk.group; }
+          subs += r;
+        });
+        inner += subs + rowHtml(k, k.type === 'sum' ? 'sumr' : '');
+      });
+      if (inner) block += '<div class="lvl"><div class="lvh"><span class="badge" style="background:' + LV[L] + '">' + L + '</span>' + L + '-nivå</div>' + inner + '</div>';
+    });
+    if (block) h += '<div class="area">' + esc(o.lang) + '</div>' + block;
+  });
+  return h;
+}
+
+function kriterier(){
+  const legend = vy === 'alla'
+    ? '<span><i class="sq O"></i><i class="sq X"></i>varje ruta är en uppgift, äldst till vänster. Bleka rutor räknas inte längre.</span>'
+    : '<span>' + valHtml('O') + 'uppnått</span><span>' + valHtml('X') + 'inte uppnått</span><span>' + valHtml('…') + 'delvis bedömt</span>';
+  let tid = '';
+  if (vy !== 'alla' && UPP[vy].maltid && UPP[vy].tid !== '' && UPP[vy].tid != null)
+    tid = '<p class="tidinfo">Din tid: ' + esc(UPP[vy].tid) + ' s · måltid: ' + esc(UPP[vy].maltid) + ' s</p>';
+  if (vy !== 'alla' && (UPP[vy].ak || UPP[vy].akText)){
+    const u = UPP[vy], bas = akBas(u);
+    tid += '<div class="ak"><b>Din återkoppling i ' + esc(u.namn) + '</b>' +
+      (u.ak ? '<a href="' + esc(bas) + '">Läs hela återkopplingen →</a>' : '') +
+      (u.akText ? '<a href="' + esc(bas + (u.fel ? '#sprakfel' : '#text')) + '">' + (u.fel ? 'Min text med markerade fel' : 'Min text med markeringar') + ' →</a>' : '') + '</div>';
+  }
+  return '<section><h2 class="sec">Alla kriterier</h2><div style="display:flex;flex-direction:column;gap:12px">' +
+    '<div class="pick"><label for="vy">Visa</label><select id="vy"><option value="alla">Alla uppgifter – helheten</option>' +
+    UPP.map((u, i) => '<option value="' + i + '"' + (vy === i ? ' selected' : '') + '>' + esc(u.namn) + '</option>').join('') + '</select></div>' +
+    '<div class="legend">' + legend + '</div>' + tid +
+    '<details class="anat"><summary>Så läser du en kod, till exempel E1.2.4</summary>' +
+    '<p><b>E</b> är nivån (E, C eller A). <b>1</b> är området: 1 Skriva, 2 Tala, 3 Argumentation och retorik, 4 Litteratur, 5 Språkhistoria. <b>2</b> är kriteriet och <b>4</b> är en del av kriteriet. Klicka på en kod för att se vad den betyder.</p></details>' +
+    '<div id="list">' + lista() + '</div></div></section>';
+}
+
+function render(){
+  const app = document.getElementById('app');
+  let h = topp();
+  if (!D.elev){
+    h += '<div class="msg">Du finns inte i elevlistan. Du är inloggad som <b>' + esc(D.inloggad || 'okänd') + '</b>. Kontakta din lärare om det verkar fel.</div>';
+  } else if (!UPP.length){
+    h += '<div class="msg">Du har inga bedömda uppgifter än. Här ser du dina resultat när din första uppgift är bedömd.</div>' + regeln();
+  } else {
+    h += sammanfattning() + regeln() + attTankaPa() + kriterier();
+  }
+  app.innerHTML = h;
+}
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'vy'){
+    vy = e.target.value === 'alla' ? 'alla' : Number(e.target.value);
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    const s = document.getElementById('vy'); if (s) s.focus();
+  }
+  if (e.target.id === 'elevval' && D.url) window.top.location.href = D.url + '?elev=' + encodeURIComponent(e.target.value);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.code');
+  if (!b) return;
+  const c = b.dataset.code;
+  open.has(c) ? open.delete(c) : open.add(c);
+  document.getElementById('list').innerHTML = lista();
+  const again = document.querySelector('.code[data-code="' + c + '"]');
+  if (again) again.focus();
+});
+render();
+</script>
+</body>
+</html>
